@@ -1,0 +1,6 @@
+// Security event log cleared — classic attacker cleanup  —  MITRE ATT&CK T1070.001
+// High-signal: legitimate log clearing is rare. Treat as high severity.
+SecurityEvent
+| where EventID == 1102
+| project TimeGenerated, Account, Computer
+| sort by TimeGenerated desc

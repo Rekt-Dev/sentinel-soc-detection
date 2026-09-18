@@ -1,0 +1,5 @@
+// Account lockout — often the tail of a brute-force attempt  —  MITRE ATT&CK T1110 (impact)
+SecurityEvent
+| where EventID == 4740
+| project TimeGenerated, TargetAccount, Computer, SubjectAccount
+| sort by TimeGenerated desc

@@ -1,0 +1,7 @@
+// Suspicious recon via command line  —  MITRE ATT&CK T1059 / T1087
+// Requires 4688 process-creation auditing + command-line logging enabled (see attack-sim).
+SecurityEvent
+| where EventID == 4688
+| where CommandLine has_any ("whoami /all", "net group", "net user /domain", "nltest", "net localgroup")
+| project TimeGenerated, Account, Computer, NewProcessName, CommandLine
+| sort by TimeGenerated desc

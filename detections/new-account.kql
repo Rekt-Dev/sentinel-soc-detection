@@ -1,0 +1,5 @@
+// New user account created  —  MITRE ATT&CK T1136.001
+SecurityEvent
+| where EventID == 4720
+| project TimeGenerated, TargetAccount, SubjectAccount, Computer
+| sort by TimeGenerated desc

@@ -1,0 +1,9 @@
+// Brute force / password spray  —  MITRE ATT&CK T1110
+// Fires when a single account/host accumulates >5 failed logons in the window.
+// Run as a Sentinel Scheduled analytics rule (e.g. every 5m, lookback 1h).
+SecurityEvent
+| where EventID == 4625
+| summarize Fails = count() by TargetAccount, Computer, IpAddress, bin(TimeGenerated, 10m)
+| where Fails > 5
+| project TimeGenerated, TargetAccount, Computer, IpAddress, Fails
+| sort by Fails desc

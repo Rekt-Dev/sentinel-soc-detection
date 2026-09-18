@@ -1,0 +1,9 @@
+# secrets / local
+*.env
+*.key
+*.pem
+secrets/
+# azure / local junk
+.DS_Store
+Thumbs.db
+*.log
