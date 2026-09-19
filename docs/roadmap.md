@@ -42,6 +42,14 @@ Turn the lab Exchange server into an audited, monitored, hardened SOC source.
 - [ ] Detections: OWA/ECP brute force, ProxyShell/ProxyLogon (T1190), malicious inbox forwarding rule (T1114), SendAs/delegate abuse, mass-mail relay, after-hours admin change.
 - [ ] Harden: patch cadence, disable legacy auth, restrict ECP, TLS, lock mailbox export.
 
+## Phase 2.6 — Intune / UEM + endpoint compliance
+Add a UEM/MDM layer (Intune is cloud; endpoints enroll into it) and feed it to Sentinel.
+- [ ] Enroll Windows endpoints (Entra join + MDM auto-enroll); optional Android via a Google-Play emulator (work-profile).
+- [ ] Policies: compliance (BitLocker, Defender, min OS), configuration baseline, MDM security baseline, Conditional Access.
+- [ ] Onboard endpoints to Microsoft Defender for Endpoint via Intune (EDR telemetry).
+- [ ] Connect Entra + Intune audit/compliance logs to Sentinel; detections: non-compliant device access, compliance drift, rogue enrollment, MDE alert correlation.
+- [ ] (optional) Configuration Manager (MECM) co-management.
+
 ## Phase 4 — richer telemetry + response
 - [ ] **Sysmon** on Windows hosts → process/network/hash detail.
 - [ ] **ASIM** normalized rules (one rule spanning Windows + Linux + cloud).
