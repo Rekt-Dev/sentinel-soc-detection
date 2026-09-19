@@ -100,6 +100,38 @@ Set the DCR event set back to **Common**. (Optional) re-disable Defender RTP if 
 
 ---
 
+## Session 2026-09-19 (eve) — finish Phase 1 (Member1 into the pipe)
+
+Context: rebuilt networking earlier put DC01+Member1 on the same NAT-Network (10.0.2.x). Member1 was
+never actually associated to the DCR, so only DC01 was shipping. Closed that here.
+
+Verify Member1's Arc state (it SELF-HEALED once network + clock were fixed — the earlier CA 530035
+device-code error was just a broken-window symptom; no service-principal workaround needed):
+```powershell
+azcmagent show      # Agent Status: Connected, heartbeat current, no error, all services running
+```
+
+**[Portal]** Add Member1 to the DCR (this is what installs AMA on it):
+- Azure portal → **Data collection rules** → `dcr-win-sec` → **Resources** → **+ Add** →
+  check **Member1** (RG `mslabs`, type *Machine - Azure Arc*) → **Apply**.
+- Member1 was NOT previously in the list (only DC01 was) — that was the whole bug.
+- AMA auto-installs; wait ~5–10 min.
+
+Verify both boxes shipping — **KQL now runs in the unified Defender portal → Advanced hunting**
+(workspace picker = `mslabs`), NOT the classic Sentinel Logs blade:
+```kql
+Heartbeat
+| where TimeGenerated > ago(15m)
+| summarize LastSeen = max(TimeGenerated) by Computer
+| order by Computer
+```
+Result: both `DC01.corp.forestova.local` + `Member1.corp.forestova.local` → **Phase 1 closed.**
+
+> Note: Heartbeat timestamps were reading a future date (VM clock drift) — fix on the boxes with
+> `w32tm /resync /force` and, durably, VBox Guest Additions time-sync. Skew breaks Kerberos + certs.
+
+---
+
 ## Planned phases (not yet built — see [roadmap.md](roadmap.md))
 - **Linux onboarding:** Arc + AMA (Linux) → `Syslog` (auth/authpriv) + auditd, on the local Ubuntu VMs.
 - **CEF:** CEF/syslog forwarder (Linux VM + AMA CEF data source) → `CommonSecurityLog` for third-party appliances.
