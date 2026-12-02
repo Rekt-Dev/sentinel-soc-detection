@@ -1,6 +1,6 @@
-# Hybrid SOC Detection Lab — Microsoft Sentinel
+# Hybrid SOC Detection — Microsoft Sentinel
 
-A lab that builds a **hybrid SOC pipeline**: on-prem Windows servers ship security
+A build of a **hybrid SOC pipeline**: on-prem Windows servers ship security
 telemetry to **Microsoft Sentinel** (cloud SIEM), where scheduled **KQL analytics rules** detect
 simulated attacks and raise incidents mapped to **MITRE ATT&CK**.
 
@@ -8,7 +8,7 @@ Built end-to-end on free tooling: two VirtualBox Windows servers (a domain contr
 server), onboarded to Azure with **Azure Arc**, streaming Windows Security Events through the
 **Azure Monitor Agent** into a **Log Analytics workspace** with Sentinel enabled.
 
-> The lab exercises the full detection engineering loop — collect → detect → alert → investigate →
+> The environment exercises the full detection engineering loop — collect → detect → alert → investigate →
 > map to ATT&CK — end to end on self-hosted infrastructure, against the core telemetry primitives:
 > logons, privilege changes, process creation, and log tampering.
 
@@ -32,7 +32,7 @@ server), onboarded to Azure with **Azure Arc**, streaming Windows Security Event
 - **Transport:** Azure Arc onboards each server into Azure; a Data Collection Rule provisions the Azure Monitor Agent (AMA) and forwards the Windows **Security** event log.
 - **Detection:** scheduled KQL queries in Sentinel Analytics create alerts → grouped into Incidents → triaged in the investigation graph.
 
-See [`docs/architecture.md`](docs/architecture.md), [`docs/lab-setup.md`](docs/lab-setup.md), and the full
+See [`docs/architecture.md`](docs/architecture.md), [`docs/environment-setup.md`](docs/environment-setup.md), and the full
 [`docs/commands-run.md`](docs/commands-run.md) (every command, end to end) for the build.
 
 ---
@@ -52,11 +52,11 @@ See [`docs/architecture.md`](docs/architecture.md), [`docs/lab-setup.md`](docs/l
 
 ## Attack simulation
 
-All detections are validated by **safe, self-inflicted attacks on the lab boxes only** — creating a
+All detections are validated by **safe, self-inflicted attacks on the test hosts only** — creating a
 rogue account, adding it to Domain Admins, brute-forcing logons, clearing the Security log, running
 recon, and an EICAR malware test. See [`attack-sim/attack-simulation.md`](attack-sim/attack-simulation.md).
 
-> ⚠️ **Lab only.** Never run the simulation against anything but a throwaway lab you own.
+> ⚠️ **Test environment only.** Never run the simulation against anything but an isolated environment you own.
 
 ---
 
@@ -79,7 +79,7 @@ account create 4720 ≈ useradd. **ASIM** normalizes all sources so one rule can
 ---
 
 ## Roadmap — in progress / planned
-> Living section. This lab is being extended; items below are next up. See [`docs/roadmap.md`](docs/roadmap.md) for detail.
+> Living section. This environment is being extended; items below are next up. See [`docs/roadmap.md`](docs/roadmap.md) for detail.
 
 - [ ] **Onboard local Ubuntu servers** (self-hosted, "free" VMs) as Linux log sources — Arc + AMA (Linux) → `Syslog` (auth/authpriv) + auditd.
 - [ ] **CEF ingestion** — stand up a CEF/syslog forwarder to pull in third-party appliance logs (firewall, etc.) via **Common Event Format** → Sentinel `CommonSecurityLog`.

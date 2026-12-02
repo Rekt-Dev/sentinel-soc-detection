@@ -1,6 +1,6 @@
 # Roadmap
 
-Living document — expanded as each phase lands. Current lab = Windows (DC01 + Member1) → Sentinel.
+Living document — expanded as each phase lands. Current environment = Windows (DC01 + Member1) → Sentinel.
 
 ## Phase 2 — Linux onboarding (local Ubuntu servers)
 Bring self-hosted Ubuntu VMs in as Linux log sources.
@@ -36,7 +36,7 @@ Ingest non-agent gear (firewall, etc.) via **Common Event Format**.
 - _Forwarder host + config: TBD._
 
 ## Phase 2.5 — Exchange as a monitored log source
-Turn the lab Exchange server into an audited, monitored, hardened SOC source.
+Turn the environment Exchange server into an audited, monitored, hardened SOC source.
 - [ ] Enable mailbox audit + admin audit + message tracking (EMS).
 - [ ] Collect IIS (OWA/ECP/Autodiscover) → `W3CIISLog`, plus message tracking + mailbox audit → Sentinel.
 - [ ] Detections: OWA/ECP brute force, ProxyShell/ProxyLogon (T1190), malicious inbox forwarding rule (T1114), SendAs/delegate abuse, mass-mail relay, after-hours admin change.

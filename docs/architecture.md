@@ -18,7 +18,7 @@
 ## Design notes
 The telemetry primitives — logon/logoff, privilege change, process start, log tampering — are stable
 and identical across enterprise environments; at scale the differences are correlation, the
-identity/cloud surface, and SOAR automation. The lab implements the same collect → detect →
+identity/cloud surface, and SOAR automation. The environment implements the same collect → detect →
 investigate loop in a compact footprint.
 
 ## Tables used

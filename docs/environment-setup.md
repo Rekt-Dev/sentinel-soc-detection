@@ -1,4 +1,4 @@
-# Lab setup
+# Environment setup
 
 ## Prerequisites
 - Azure account (free tier is enough) with a Log Analytics workspace.
@@ -8,7 +8,7 @@
 ## 1. Workspace + Sentinel
 1. Create a **Log Analytics workspace** (e.g. RG `mslabs`, region East US).
 2. Enable **Microsoft Sentinel** on that workspace.
-3. Set a **daily ingestion cap** so the lab can't overspend.
+3. Set a **daily ingestion cap** so the environment can't overspend.
 
 ## 2. Azure Arc onboarding (per server)
 Installs the Connected Machine agent and registers the on-prem server into Azure.

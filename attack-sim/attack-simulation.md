@@ -1,9 +1,9 @@
 # Attack simulation — generate real SOC telemetry
 
-Safe, self-inflicted attacks against the **lab boxes only** (DC01 + Member1) to validate the
+Safe, self-inflicted attacks against the **test hosts only** (DC01 + Member1) to validate the
 detections. Each maps to a rule in [`../detections`](../detections).
 
-> ⚠️ **LAB ONLY.** Never run any of this against a system you don't own and haven't isolated.
+> ⚠️ **TEST ENVIRONMENT ONLY.** Never run any of this against a system you don't own and haven't isolated.
 
 ## 0. Enable command-line auditing (DC01, elevated) — richer 4688
 ```cmd
@@ -45,7 +45,7 @@ Get-MpThreatDetection | Select -Last 1 ActionSuccess, ThreatID, Resources
   Invoke-AtomicTest T1136.001   # create account
   Invoke-AtomicTest T1059.001   # powershell exec
   ```
-- **Sentinel Training Lab** (Content hub) — pre-baked incidents for console practice.
+- **Sentinel Training Lab** (Content hub) — pre-baked incidents for console exercises.
 
 ## Cleanup
 ```cmd

@@ -1,4 +1,4 @@
-# Complete command log — everything run to build the lab
+# Complete command log — everything run to build the environment
 
 Chronological record of every command used, end to end, so the whole build is reproducible.
 Portal-only steps are noted as **[Portal]**. Replace `<...>` placeholders with your own values.
@@ -10,9 +10,9 @@ Portal-only steps are noted as **[Portal]**. Replace `<...>` placeholders with y
 ## Phase 0 — Azure foundation  **[Portal]**
 - Azure account (free tier). Tenant `<TENANT_NAME>`, subscription `<SUBSCRIPTION>`.
 - Resource group: `mslabs` — region **East US**.
-- Create **Log Analytics workspace** (e.g. `law-sentinel-lab`).
+- Create **Log Analytics workspace** (e.g. `law-sentinel`).
 - Enable **Microsoft Sentinel** on that workspace.
-- Set a **daily ingestion cap** on the workspace (Usage and estimated costs → Daily cap) so the lab can't overspend.
+- Set a **daily ingestion cap** on the workspace (Usage and estimated costs → Daily cap) so the environment can't overspend.
 
 ## Phase 1 — Azure Arc onboarding (run ON each server: DC01, then Member1)
 
@@ -67,7 +67,7 @@ Heartbeat | summarize max(TimeGenerated) by Computer   // agents alive?
 SecurityEvent | take 10                                // events flowing? (or: Event | take 10)
 ```
 
-## Phase 5 — Attack simulation (LAB BOXES ONLY)
+## Phase 5 — Attack simulation (TEST HOSTS ONLY)
 ```cmd
 :: privilege escalation (DC01)
 net user hacker P@ssw0rd123! /add /domain

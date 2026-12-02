@@ -1,5 +1,5 @@
 // Privilege escalation — account added to a privileged group  —  MITRE ATT&CK T1098 / T1078
-// Catches membership changes into Domain Admins (or the rogue "hacker" lab account).
+// Catches membership changes into Domain Admins (or the rogue "hacker" environment account).
 SecurityEvent
 | where EventID in (4728, 4732, 4756)   // added to global / local / universal group
 | where GroupName has "Domain Admins" or MemberName has "hacker"
